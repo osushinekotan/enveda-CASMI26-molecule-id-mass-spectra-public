@@ -1,0 +1,48 @@
+[project]
+name = "casmi"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "catboost==1.2.10",
+    "cupy-cuda12x>=14.2.0",
+    "lightgbm==4.6.0",
+    "numpy>=2.5.3",
+    "polars==1.35.2",
+    "rdkit==2026.3.3",
+    "torch>=2.11.0",
+    "typer>=0.27.2",
+    "xgboost==3.4.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "ipykernel>=7.4.0",
+    "kaggle>=1.7.4.5",
+    "kagglesdk>=0.1.37",
+    "nbformat>=5.11.1",
+    "pre-commit>=4.6.1",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.13.5",
+    "pytest>=9.1.1",
+    "python-dotenv>=1.2.3",
+    "pyyaml>=6.0.3",
+    "rich>=15.0.0",
+    "ruff>=0.16.1",
+    "ty>=0.0.66",
+]
+
+[tool.uv]
+exclude-newer = "1 week"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["experiments"]
+pythonpath = ["."]
